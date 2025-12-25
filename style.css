@@ -1,0 +1,46 @@
+body { font-family: 'Times New Roman', serif; margin: 0; background: #cbd5e1; color: #334155; }
+
+/* Editor Sidebar */
+.editor { width: 400px; background: #0f172a; color: white; padding: 20px; height: 100vh; overflow-y: auto; position: fixed; box-sizing: border-box; }
+.section-group { background: #1e293b; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+.section-group h3 { font-size: 11px; color: #38bdf8; text-transform: uppercase; margin-bottom: 8px; }
+input, textarea { width: 100%; padding: 10px; margin-bottom: 5px; border-radius: 4px; border: 1px solid #334155; background: #020617; color: white; font-size: 12px; box-sizing: border-box; }
+.flex-row, .cert-row { display: flex; gap: 4px; }
+
+/* Preview Page */
+.preview { margin-left: 400px; padding: 40px; flex-grow: 1; display: flex; justify-content: center; min-height: 100vh; }
+.cv-page { width: 210mm; background: white; padding: 20mm; min-height: 297mm; color: black; box-sizing: border-box; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+.cv-main-title { text-align: center; text-decoration: underline; font-size: 20pt; margin-bottom: 20pt; }
+.cv-section-header { font-size: 12pt; border-bottom: 1.5px solid black; padding-bottom: 2px; margin-top: 20pt; font-weight: bold; text-transform: uppercase; }
+
+.personal-table { width: 100%; border-collapse: collapse; margin-top: 10pt; }
+.personal-table td { padding: 3pt 0; font-size: 11pt; vertical-align: top; }
+.personal-table td:first-child { width: 160px; font-weight: bold; }
+
+.cv-list { padding: 0; margin-top: 10pt; list-style: none; }
+.cv-list li { font-size: 11pt; margin-bottom: 5pt; display: flex; justify-content: space-between; }
+.cv-list-ordered { padding-left: 20pt; list-style: decimal; margin-top: 10pt; }
+.cv-list-ordered li { font-size: 11pt; margin-bottom: 5pt; }
+
+.action-buttons { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.btn-download { width: 100%; padding: 15px; background: #22c55e; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.btn-clear { width: 100%; padding: 10px; background: #ef4444; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+/* Mobile logic */
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+    .editor { width: 100%; position: relative; height: auto; }
+    .preview { margin-left: 0; padding: 10px; }
+    .cv-page { width: 100%; padding: 10mm; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 100; background: #0f172a; padding: 10px; text-align: center; }
+    #view-toggle { background: #38bdf8; border: none; padding: 10px; border-radius: 4px; font-weight: bold; }
+    .hidden-mobile { display: none; }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .preview { margin: 0; padding: 0; }
+    .cv-page { box-shadow: none; border: none; }
+}

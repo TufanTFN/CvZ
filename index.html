@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="mobile-nav no-print">
+        <button id="view-toggle" onclick="toggleMobileView()">Switch to Preview</button>
+    </div>
+
+    <div class="app-container">
+        <aside id="editor-side" class="editor no-print">
+            <div class="header-area">
+                <h2>CV Editor</h2>
+            </div>
+            
+            <div class="section-group">
+                <h3>PERSONAL DATA</h3>
+                <input type="text" id="in-name" placeholder="1. Name">
+                <input type="text" id="in-dob" placeholder="2. Date of Birth">
+                <input type="text" id="in-sex" placeholder="3. Sex">
+                <input type="text" id="in-marital" placeholder="4. Marital Status">
+                <input type="text" id="in-lga" placeholder="5. LGA">
+                <input type="text" id="in-nation" placeholder="6. Nationality">
+                <input type="text" id="in-state" placeholder="7. State of Origin">
+                <input type="text" id="in-address" placeholder="8. Contact Address">
+                <input type="text" id="in-phone" placeholder="9. Phone Number">
+                <input type="email" id="in-email" placeholder="10. Email">
+            </div>
+
+            <div class="section-group">
+                <h3>WORK EXPERIENCE (Optional)</h3>
+                <textarea id="in-work" rows="4" placeholder="Company | Position | Dates"></textarea>
+            </div>
+
+            <div class="section-group">
+                <h3>EDUCATIONAL INSTITUTION</h3>
+                <label>Primary School</label>
+                <input type="text" id="in-pri" placeholder="Name">
+                <div class="flex-row">
+                    <input type="text" id="in-pri-s" placeholder="Start">
+                    <input type="text" id="in-pri-e" placeholder="End">
+                </div>
+                <label>Secondary School</label>
+                <input type="text" id="in-sec" placeholder="Name">
+                <div class="flex-row">
+                    <input type="text" id="in-sec-s" placeholder="Start">
+                    <input type="text" id="in-sec-e" placeholder="End">
+                </div>
+                <label>Institution</label>
+                <input type="text" id="in-uni" placeholder="Name">
+                <div class="flex-row">
+                    <input type="text" id="in-uni-s" placeholder="Start">
+                    <input type="text" id="in-uni-e" placeholder="End">
+                </div>
+            </div>
+
+            <div class="section-group">
+                <h3>CERTIFICATES</h3>
+                <div class="cert-row"><input type="text" id="in-c1" placeholder="Cert 1"><input type="text" id="in-c1-d" placeholder="Date"></div>
+                <div class="cert-row"><input type="text" id="in-c2" placeholder="Cert 2"><input type="text" id="in-c2-d" placeholder="Date"></div>
+                <div class="cert-row"><input type="text" id="in-c3" placeholder="Cert 3"><input type="text" id="in-c3-d" placeholder="Date"></div>
+            </div>
+
+            <div class="section-group">
+                <h3>OTHER SKILLS / HOBBIES</h3>
+                <textarea id="in-skills" placeholder="Skills (Optional)"></textarea>
+                <input type="text" id="in-hobbies" placeholder="Hobbies">
+            </div>
+
+            <div class="section-group">
+                <h3>REFEREES</h3>
+                <input type="text" id="in-ref1" placeholder="Referee 1">
+                <input type="text" id="in-ref2" placeholder="Referee 2">
+                <input type="text" id="in-ref3" placeholder="Referee 3">
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="downloadPDF()" class="btn-download">Download PDF</button>
+                <button onclick="clearForm()" class="btn-clear">Clear All Data</button>
+            </div>
+        </aside>
+
+        <main id="preview-side" class="preview hidden-mobile">
+            <div id="cv-content" class="cv-page">
+                <h1 class="cv-main-title">CURRICULUM VITAE</h1>
+
+                <section>
+                    <h2 class="cv-section-header">PERSONAL DATA</h2>
+                    <table class="personal-table">
+                        <tr><td>1. Name:</td><td id="out-name"></td></tr>
+                        <tr><td>2. Date of birth:</td><td id="out-dob"></td></tr>
+                        <tr><td>3. Sex:</td><td id="out-sex"></td></tr>
+                        <tr><td>4. Marital status:</td><td id="out-marital"></td></tr>
+                        <tr><td>5. LGA:</td><td id="out-lga"></td></tr>
+                        <tr><td>6. Nationality:</td><td id="out-nation"></td></tr>
+                        <tr><td>7. State of origin:</td><td id="out-state"></td></tr>
+                        <tr><td>8. Contact address:</td><td id="out-address"></td></tr>
+                        <tr><td>9. Phone Number:</td><td id="out-phone"></td></tr>
+                        <tr><td>10. Email:</td><td id="out-email"></td></tr>
+                    </table>
+                </section>
+
+                <section id="sec-work" style="display:none;">
+                    <h2 class="cv-section-header">WORK EXPERIENCE</h2>
+                    <p id="out-work" class="content-block"></p>
+                </section>
+
+                <section>
+                    <h2 class="cv-section-header">EDUCATIONAL INSTITUTION ATTENDED</h2>
+                    <ul class="cv-list">
+                        <li><span id="out-pri"></span> <span id="out-pri-dates"></span></li>
+                        <li><span id="out-sec"></span> <span id="out-sec-dates"></span></li>
+                        <li><span id="out-uni"></span> <span id="out-uni-dates"></span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="cv-section-header">CERTIFICATE OBTAINED WITH DATE</h2>
+                    <ul class="cv-list">
+                        <li><span id="out-c1"></span> <span class="right" id="out-c1-d"></span></li>
+                        <li><span id="out-c2"></span> <span class="right" id="out-c2-d"></span></li>
+                        <li><span id="out-c3"></span> <span class="right" id="out-c3-d"></span></li>
+                    </ul>
+                </section>
+
+                <section id="sec-skills" style="display:none;">
+                    <h2 class="cv-section-header">OTHER SKILLS</h2>
+                    <p id="out-skills" class="content-block"></p>
+                </section>
+
+                <section>
+                    <h2 class="cv-section-header">HOBBIES</h2>
+                    <p id="out-hobbies" class="content-block"></p>
+                </section>
+
+                <section>
+                    <h2 class="cv-section-header">REFEREES</h2>
+                    <ol class="cv-list-ordered">
+                        <li id="out-ref1"></li>
+                        <li id="out-ref2"></li>
+                        <li id="out-ref3"></li>
+                    </ol>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
